@@ -1,6 +1,6 @@
 package {
     name = "etl_lineage"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0755 K 字段血缘追踪 (数据与存储 / 数据管道)"

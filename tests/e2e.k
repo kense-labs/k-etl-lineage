@@ -12,5 +12,11 @@ fn main() {
     let bad = etl_lineage::trace_field(cyc[..], 2, 1);
     assert(!bad.ok && bad.rc == 2);
     assert(etl_lineage::lineage_diagnostic(bad.rc) == "cyclic field lineage detected");
+    // edge coverage
+    let e_oob = etl_lineage::trace_field(p[..], 0, 0);
+    assert(!e_oob.ok && e_oob.rc == 1 && etl_lineage::lineage_diagnostic(e_oob.rc) == "field id out of lineage graph bounds");
+    let bad_p: i64[2] = [9, 0];
+    let e_par = etl_lineage::trace_field(bad_p[..], 2, 1);
+    assert(!e_par.ok && e_par.rc == 1);
     print("E2E OK");
 }

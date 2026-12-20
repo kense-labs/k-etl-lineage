@@ -24,12 +24,12 @@ fn trace_field(parent: const i64[:], n: i64, target: i64) -> LineageTrace {
     var visited: bool[8] = [false; 8];
     var cur = target;
     var hops: i64 = 0;
-    while true {
+    for _step in 0..(n + 1) {
         if visited[cur] { return LineageTrace { ok: false, rc: 2, root_field: -1, hops: 0 }; }
         visited[cur] = true;
         let p = parent[cur];
         if p == -1 {
-            return LineageTrace { ok: true, rc: 0, root_field: cur, hops: hops };
+            break;
         }
         if !etl_lineage_core::has_parent(p, n) {
             return LineageTrace { ok: false, rc: 1, root_field: -1, hops: 0 };
@@ -37,5 +37,5 @@ fn trace_field(parent: const i64[:], n: i64, target: i64) -> LineageTrace {
         cur = p;
         hops += 1;
     }
-    return LineageTrace { ok: false, rc: 2, root_field: -1, hops: 0 };
+    return LineageTrace { ok: true, rc: 0, root_field: cur, hops: hops };
 }
