@@ -3,6 +3,6 @@
   "domain": "节点数 4、目标字段 0..4 与有环/无环上游链组合共 30 组血缘追踪。",
   "mutant": [
     "        if visited[cur] { return LineageTrace { ok: false, rc: 2, root_field: -1, hops: 0 }; }",
-    "        if visited[cur] { break; }"
+    "        if visited[cur] { return LineageTrace { ok: true, rc: 0, root_field: cur, hops: hops }; }"
   ]
 }
