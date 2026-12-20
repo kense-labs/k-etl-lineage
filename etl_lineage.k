@@ -1,7 +1,7 @@
 namespace etl_lineage;
 
 import std;
-import .internal.core;
+import .internal.etl_lineage_core;
 
 struct LineageTrace {
     ok:         bool = false,
@@ -31,7 +31,7 @@ fn trace_field(parent: const i64[:], n: i64, target: i64) -> LineageTrace {
         if p == -1 {
             return LineageTrace { ok: true, rc: 0, root_field: cur, hops: hops };
         }
-        if !core::has_parent(p, n) {
+        if !etl_lineage_core::has_parent(p, n) {
             return LineageTrace { ok: false, rc: 1, root_field: -1, hops: 0 };
         }
         cur = p;

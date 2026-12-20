@@ -1,4 +1,4 @@
-namespace core;
+namespace etl_lineage_core;
 
 import std;
 
