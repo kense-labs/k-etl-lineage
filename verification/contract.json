@@ -1,0 +1,8 @@
+{
+  "scope": "字段血缘追踪器，沿上游依赖边回溯至根源字段，检测并拒绝环状血缘依赖，返回上游跳数与根源字段编号。",
+  "domain": "节点数 4、目标字段 0..4 与有环/无环上游链组合共 30 组血缘追踪。",
+  "mutant": [
+    "        if visited[cur] { return LineageTrace { ok: false, rc: 2, root_field: -1, hops: 0 }; }",
+    "        if visited[cur] { break; }"
+  ]
+}
