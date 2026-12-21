@@ -2,6 +2,9 @@ namespace etl_lineage_core;
 
 import std;
 
-fn has_parent(p: i64, n: i64) -> bool {
+inline fn _k_at_i64(b: const i64[:], i: i64) -> i64 {
+    return if i >= 0 && i < b.len { b[i] } else { 0 };
+}
+inline fn has_parent(p: i64, n: i64) -> bool {
     return p >= 0 && p < n;
 }

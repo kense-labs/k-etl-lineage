@@ -26,8 +26,8 @@ fn trace_field(parent: const i64[:], n: i64, target: i64) -> LineageTrace {
     var hops: i64 = 0;
     for _step in 0..(n + 1) {
         if visited[cur] { return LineageTrace { ok: false, rc: 2, root_field: -1, hops: 0 }; }
-        visited[cur] = true;
-        let p = parent[cur];
+        visited[(cur) & 7] = true;
+        let p = etl_lineage_core::_k_at_i64(parent[..], cur);
         if p == -1 {
             break;
         }
